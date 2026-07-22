@@ -1,0 +1,284 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Clash Display', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-emerald-900: #022c1e;
+  --color-emerald-700: #047a52;
+  --color-emerald-600: #059669;
+  --color-emerald-500: #10b981;
+  --color-emerald-400: #34d399;
+
+  --color-amber-500: #f59e0b;
+  --color-blue-500: #3b82f6;
+  --color-violet-500: #8b5cf6;
+  --color-red-500: #ef4444;
+}
+
+:root {
+  --bg-void: #f8f9fc;
+  --bg-base: #ffffff;
+  --bg-surface: #f1f3f9;
+  --bg-elevated: #e8ebf4;
+  --bg-overlay: #dde1ec;
+
+  --text-primary: #0f0f1a;
+  --text-secondary: #4b4b6a;
+  --text-muted: #8888aa;
+  --text-accent: #047a52;
+
+  --border-subtle: rgba(15, 15, 26, 0.08);
+  --border-default: rgba(15, 15, 26, 0.12);
+  --border-strong: rgba(15, 15, 26, 0.2);
+
+  --emerald-glow: rgba(5, 150, 105, 0.12);
+}
+
+.dark {
+  --bg-void: #020207;
+  --bg-base: #080812;
+  --bg-surface: #0f0f1a;
+  --bg-elevated: #161625;
+  --bg-overlay: #1e1e32;
+
+  --text-primary: #f0f0ff;
+  --text-secondary: #8888aa;
+  --text-muted: #55556a;
+  --text-accent: #34d399;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --emerald-glow: rgba(5, 150, 105, 0.15);
+}
+
+@layer base {
+  * {
+    @apply border-[var(--border-default)];
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen font-sans antialiased;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .bg-void {
+    background-color: var(--bg-void);
+  }
+  .bg-base {
+    background-color: var(--bg-base);
+  }
+  .bg-surface {
+    background-color: var(--bg-surface);
+  }
+  .bg-elevated {
+    background-color: var(--bg-elevated);
+  }
+  .text-primary {
+    color: var(--text-primary);
+  }
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+  .text-muted {
+    color: var(--text-muted);
+  }
+  .text-accent {
+    color: var(--text-accent);
+  }
+  .border-subtle {
+    border-color: var(--border-subtle);
+  }
+  .border-default {
+    border-color: var(--border-default);
+  }
+
+  .card-surface {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .dark .card-surface {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  /** Carte produit marketplace — hover premium */
+  .card-product {
+    background-color: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px rgba(15, 15, 26, 0.04);
+    transition:
+      box-shadow 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .card-product:hover {
+    border-color: var(--border-default);
+    box-shadow: 0 12px 40px rgba(5, 150, 105, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .dark .card-product:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--bg-surface) 0%,
+      var(--bg-elevated) 50%,
+      var(--bg-surface) 100%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.2s ease-in-out infinite;
+    border-radius: 0.5rem;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #34d399 0%, #059669 50%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #059669 0%, #047a52 100%);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    box-shadow: 0 4px 16px rgba(5, 150, 105, 0.25);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 6px 24px rgba(5, 150, 105, 0.35);
+  }
+
+  .section-padding {
+    @apply px-6 py-16 md:px-10 md:py-24 lg:px-16 lg:py-28;
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Leaflet — marqueurs personnalisés */
+.diambar-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.diambar-marker-pin {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 7px auto 0;
+  background: var(--marker-color, #059669);
+  border: 2.5px solid white;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.diambar-marker-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 2px solid var(--marker-color, #059669);
+  border-radius: 50%;
+  animation: marker-pulse 1.5s ease-out infinite;
+}
+
+@keyframes marker-pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
